@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-201440-3255-DyadicGrowthAndPhaseDivergenceImplySubsetSumCompleteness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a set of positive integers. Write $A(x)=|A\\cap[1,x]|$ and let $\\|t\\|$ denote the distance from the real number $t$ to the nearest integer. Suppose that\n$$\n\\lim_{x\\to\\infty} \\bigl(A(2x)-A(x)\\bigr)=+\\infty\n\\quad\\text{and}\\quad\n\\sum_{a\\in A}\\|a\\theta\\|=+\\infty\n\\quad\\text{for every }\\theta\\in(0,1).\n$$\nErdős conjectured that every sufficiently large positive integer is a sum of distinct elements of $A$.",
+          "title": "Erdős’s conjecture on subset-sum completeness from dyadic growth and divergence",
+          "value": "The formal statement fixes the precise growth and Diophantine conditions that guarantee additive completeness. It also fixes the distinction between finite sums of distinct terms and representations that allow repeated terms."
+        },
+        "zh": {
+          "statement": "设 $A$ 是正整数集合，记 $A(x)=|A\\cap[1,x]|$，用 $\\|t\\|$ 表示实数 $t$ 到最近整数的距离。假设\n$$\n\\lim_{x\\to\\infty} \\bigl(A(2x)-A(x)\\bigr)=+\\infty\n\\qquad\\text{且}\\qquad\n\\sum_{a\\in A}\\|a\\theta\\|=+\\infty\n\\quad\\text{对每个 }\\theta\\in(0,1)\\text{ 成立。}\n$$\n埃尔德什猜想，每个充分大的正整数都能写成 $A$ 中互不相同的元素之和。",
+          "title": "埃尔德什关于倍增区间增长与模一发散推出子集和完备性的猜想",
+          "value": "形式化把保证加法完备性的区间增长条件与丢番图条件写成可核验的命题，并明确有限和中每一项至多使用一次。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some unsolved problems, Section I, item 17, pp. 230–231, equation I.17.1.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the conjecture. J. W. S. Cassels proved an earlier criterion with stronger hypotheses. Colin Snyder reported a complete Lean solution. Steve Fan proved a stronger completeness criterion in Corollary 1.3 of his preprint.",
+        "revision": "37f79f41e63cb2e7c1b45d8f4ee1b6960fdc1594",
+        "sha256": "2432096bd01fcc8850c1e33ec0117f572984a7e41d9a27c9e4ee56040941ab39"
+      },
+      "state": "preparing",
+      "target_digest": "155b8ab5b44a78bbca3cecc4328d9e562d1c9c31bfd0e974fe73ad58e0297785"
+    }
+  }
 }
