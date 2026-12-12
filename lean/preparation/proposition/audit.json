@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Even if the original integer sequence starts with nonpositive terms, they form a finite prefix. Removing them preserves the eventual count difference and phase divergence.",
+      "clause": "positive_integer_set",
+      "conclusion": "A positive-part witness also lies in A. Erasing zero from a witness preserves its sum and distinctness.",
+      "definitions": "The positive part of a natural-number set consists of its members at least one. Every infinite positive set has a strictly increasing enumeration.",
+      "dependencies": "The equivalence uses enumeration of infinite positive sets, invariance of divergence under finite prefix removal, and the zero-summand identity.",
+      "hypotheses": "The first hypothesis forces the positive part to be infinite. The count and phase sum use only positive members.",
+      "nonvacuity": "The set of all positive integers has growing dyadic counts and divergent phase sums at every interior phase.",
+      "quantifiers": "The implication is universal in A, and Erdős starts with a strictly increasing infinite sequence of integers.",
+      "scope_and_credit": "This restriction recovers the universal conjecture of Paul Erdős in equation I.17.1. The indexed restatement explicitly uses the positive integer counting interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff zero the counting interval is empty. At positive cutoffs the dyadic difference excludes the lower endpoint and includes the upper one.",
+      "clause": "counting_function",
+      "conclusion": "The count serves as the input to the growth hypothesis of the completeness implication.",
+      "definitions": "Filtering the finite interval from one through the cutoff by membership in A gives exactly the elements counted by A of x.",
+      "dependencies": "The finite count agrees with the cardinality of the intersection in the pinned Formal Conjectures statement because that intersection is finite.",
+      "hypotheses": "The interval for x is contained in the interval for twice x. Natural subtraction therefore gives the ordinary count difference.",
+      "nonvacuity": "For all positive integers as A, the count at a natural cutoff equals that cutoff.",
+      "quantifiers": "The count is defined for every natural cutoff using the same set A.",
+      "scope_and_credit": "The frozen English and Chinese definitions use the same closed counting interval as the E254 index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonnegative real cutoff with floor n, the real count is the count at n plus at most the contribution of 2n+1. The two cutoff conventions give the same divergence.",
+      "clause": "dyadic_growth",
+      "conclusion": "Growth is the first premise of the implication to completeness. The phase premise must also hold.",
+      "definitions": "The increment is the cardinality of A in the interval open at x and closed at twice x.",
+      "dependencies": "The limit comparison uses the fact that the floor of twice x is either twice the floor of x or one more.",
+      "hypotheses": "The target retains divergence of the bare increment to positive infinity, exactly the growth condition in equation I.17.1.",
+      "nonvacuity": "The increment is x for the set of all positive integers at natural cutoff x. For the even positive integers it grows while the phase at one half fails.",
+      "quantifiers": "For each natural lower bound on the count, the limit requires it to hold at every cutoff beyond some threshold.",
+      "scope_and_credit": "Fan's equation 1.4 states this growth condition. It supplies both eventual count bounds of Corollary 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an integer the distance is zero. At a half integer the two distances agree and equal one half.",
+      "clause": "nearest_integer_distance",
+      "conclusion": "This identifies the Lean summand with Erdős's notation and Fan's torus distance.",
+      "definitions": "The distance to the floor is the fractional part. The distance to the next integer is one minus the fractional part. The minimum is the nearest-integer distance.",
+      "dependencies": "The identity follows from the definition of fractional part and the fact that every other integer is at least as far away.",
+      "hypotheses": "The phase series uses this nonnegative distance to the first power.",
+      "nonvacuity": "Interior phases give positive distance at n equal to one. Integer products can still give zero at other summands.",
+      "quantifiers": "Each summand uses the real product of the chosen phase and an arbitrary counted integer.",
+      "scope_and_credit": "The E254 restatement and the pinned Formal Conjectures distance resolve the argument of the nearest-integer notation on Erdős's printed page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one are excluded and would give zero sums. Rational and irrational phases inside the interval are both included. A zero member contributes zero.",
+      "clause": "phase_divergence",
+      "conclusion": "The phase premise is combined with dyadic growth to infer eventual distinct-sum representations.",
+      "definitions": "Partial sums include exactly the positive members up to and including N. Their summands are nearest-integer distances.",
+      "dependencies": "In Formal Conjectures, the partial sum using range at N+1 agrees with the frozen sum at N, accounting for the zero contribution.",
+      "hypotheses": "Because the terms are nonnegative, divergence of each series is equivalent to the partial sums tending to positive infinity and to nonsummability.",
+      "nonvacuity": "For all positive integers, each pair of consecutive terms has total distance at least the positive distance of the phase itself. Disjoint consecutive pairs prove divergence.",
+      "quantifiers": "The phase premise ranges over each real phase strictly between zero and one. The cutoff can depend on the phase and on the lower bound for the partial sum.",
+      "scope_and_credit": "Taking the unique representative between zero and one for each nonzero class modulo the integers identifies this premise with Fan's equation 1.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold can be raised to at least one. An empty finite set has sum zero, and deleting zero from any positive-sum witness leaves a nonempty witness.",
+      "clause": "subset_sum_completeness",
+      "conclusion": "The threshold is equivalent to the eventual distinct-sum predicate in Formal Conjectures. The conclusion covers all sufficiently large positive integers.",
+      "definitions": "A finite set of natural numbers contained in A encodes distinct summands. Its ordinary finite sum must equal m.",
+      "dependencies": "The correspondence uses the natural-number characterization of the atTop filter and the sum of a finite set of distinct elements.",
+      "hypotheses": "Both original premises precede the threshold. The conclusion adds no further assumption on A or on an individual m.",
+      "nonvacuity": "For the set of all positive integers, a singleton witnesses every positive m.",
+      "quantifiers": "After A satisfies both premises, one threshold works for every natural m at least that threshold. The witness may depend on m.",
+      "scope_and_credit": "Snyder's archived theorem has this conclusion with both original premises. Fan derives completeness even after any finite deletion, which gives this conclusion by taking the deleted set empty.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "941dfdd6dc91e6424ead339bff8383a9b092d090c30fa25e1acc227a8df0d4c9",
+  "repository": "lean4human/L4H-20261212-201440-3255-DyadicGrowthAndPhaseDivergenceImplySubsetSumCompleteness",
+  "reviewer_operation": "site-review-INqjtztZ5LhqGj8xzlkAwgbtw-Bu3YrE9RqiaJqrGCc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On pages 230 and 231 of Some unsolved problems, Erdős introduces a strictly increasing infinite sequence. Equation I.17.1 requires the dyadic count difference to tend to infinity and the distance series to diverge for every phase between zero and one. The conclusion reads, “Then every sufficiently large integer is the sum of distinct a’s.” The printed gloss names the phase alone as the argument of the distance. The displayed product and the E254 index identify the summand as the distance of the product to the nearest integer. The 1961 text presents this as a conjecture. The adjacent equation I.17.2 credits Cassels under stronger bounds and a squared series. https://old.renyi.hu/~p_erdos/1961-22.pdf#page=11\n\nFor any natural-number set, intersect with the positive integers. The counting intervals already start at one. Zero has phase distance zero and can be removed from any finite sum. Conversely, every witness from the positive part is a witness for the original set. If the original increasing integer sequence includes nonpositive terms, they occur only in a finite prefix. The original infinite phase sums are unchanged in divergence by removing that prefix, and its count contribution cancels from the dyadic difference for positive cutoffs. The positive tail gives witnesses in the original sequence. At real cutoff x with floor n, the lower count is the count at n. The doubled upper cutoff may add only 2n+1 to the integer dyadic interval. Thus the real and natural cutoff growth limits are equivalent. The dyadic counts force infinitude, and positive cutoffs for the phase series exhaust the increasing enumeration.\n\nThe pinned Formal Conjectures file at 9bc65daced6ad17f08f3fada894af359ce75c38b has the same universal implication. Finite intervals identify its ncard terms with the target counts. Chained premises are equivalent to the upstream conjunction. The nonsummability equivalence in that file identifies its phase premise with divergent nonnegative partial sums. A one-step shift and the zero contribution reconcile the cutoffs. Eventuality at atTop gives one natural threshold, and IsSumOfDistinct uses the same finite-set witness. The Formal Conjectures declaration states the problem with a placeholder and points to the external solution.\n\nThe archived Research/Basic.lean at 4f915a323443bfb1709a6805a013812016dca88a, lines 14 through 16, declares Erdos254.erdos_254 with type Erdos254.Statement. Its imported Statement.lean has the same dyadic count and the same phase partial sums as the frozen target. It concludes IsComplete with the same threshold and finite-subset representation. The two archived files match the corresponding files in Starfleet's published bundle. Starfleet reports a successful kernel check of that exact theorem type with propositional extensionality, classical choice, and quotient soundness. This is a proof in the affirmative direction for arbitrary admissible A. https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-254/Research/Basic.lean#L14-L16 https://www.starfleetmath.com/solutions/2e71e6ec-7d12-4818-b40f-4c22cca8b5cd\n\nFan's arXiv version 7, dated 25 November 2026, gives a written affirmative proof in Corollary 1.3. The corollary follows from Theorems 1.1 and 1.2 at doubling factor two, whose proofs appear in Section 4. The dyadic limit implies at least five elements in every sufficiently late block between consecutive powers of two. It also implies at least three elements in every sufficiently late interval from x to twice x. The phase hypothesis is equation 1.5 because adding an integer to the phase preserves every distance for integral summands. Strong completeness gives the required distinct sums by taking the finite deletion to be empty. Both routes cover every A in E254. https://arxiv.org/html/2607.14071v7#S1.Thmthm3\n\nThe saved revision credits Erdős with the original conjecture, records Fan as a written proof and Snyder as a prior solution, and retains the original conjecture classification. The frozen English and Chinese statements and assumptions match the same-revision administrative translations. All twenty-eight formula spans render with KaTeX 0.19.1 in strict mode.",
+  "source_digest": "2c089bd253d4d4646902bf34c38b034a547c5a490eb3a121f46527ef830721ae",
+  "target_id": "proposition"
+}
