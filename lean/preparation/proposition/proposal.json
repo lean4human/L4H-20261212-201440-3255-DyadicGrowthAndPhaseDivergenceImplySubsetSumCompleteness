@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a set of positive integers.",
+      "id": "positive_integer_set",
+      "lean_fragment": "∀ A : Set ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $A(x)=|A\\cap[1,x]|$",
+      "id": "counting_function",
+      "lean_fragment": "noncomputable def erdos254Count (A : Set ℕ) (x : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 x).filter (fun n => n ∈ A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{x\\to\\infty} \\bigl(A(2x)-A(x)\\bigr)=+\\infty",
+      "id": "dyadic_growth",
+      "lean_fragment": "Tendsto (fun x : ℕ => erdos254Count A (2 * x) - erdos254Count A x) atTop atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\|t\\|$ denote the distance from the real number $t$ to the nearest integer.",
+      "id": "nearest_integer_distance",
+      "lean_fragment": "min (Int.fract (θ * (n : ℝ))) (1 - Int.fract (θ * (n : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{a\\in A}\\|a\\theta\\|=+\\infty\n\\quad\\text{for every }\\theta\\in(0,1).",
+      "id": "phase_divergence",
+      "lean_fragment": "(∀ θ : ℝ, θ ∈ Set.Ioo 0 1 → Tendsto (erdos254PhaseSum A θ) atTop atTop)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Erdős conjectured that every sufficiently large positive integer is a sum of distinct elements of $A$.",
+      "id": "subset_sum_completeness",
+      "lean_fragment": "∃ N₀ : ℕ, ∀ m : ℕ, N₀ ≤ m →\n      ∃ s : Finset ℕ, (↑s : Set ℕ) ⊆ A ∧ ∑ n ∈ s, n = m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-64d2786bd22674c3443ec0313f4bc636dce023a3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the original implication as a closed Lean proposition. It spells out the finite counts, the phase partial sums, and the distinct summands required above one threshold.",
+      "credit": "Paul Erdős posed the conjecture in 1961. J. W. S. Cassels proved an earlier sufficient criterion with stronger hypotheses. Colin Snyder reported the Lean proof distributed by Starfleet. Steve Fan gave a stronger written completeness theorem.",
+      "motivation": "The conjecture asks how local abundance and the distribution of multiples modulo one work together to guarantee distinct subset sums for every sufficiently large integer.",
+      "statement": "Let $A$ be a set of positive integers. Write $A(x)=|A\\cap[1,x]|$ and let $\\|t\\|$ denote the distance from the real number $t$ to the nearest integer. Suppose that\n$$\n\\lim_{x\\to\\infty} \\bigl(A(2x)-A(x)\\bigr)=+\\infty\n\\quad\\text{and}\\quad\n\\sum_{a\\in A}\\|a\\theta\\|=+\\infty\n\\quad\\text{for every }\\theta\\in(0,1).\n$$\nErdős conjectured that every sufficiently large positive integer is a sum of distinct elements of $A$.",
+      "title": "Erdős’s conjecture on subset-sum completeness from dyadic growth and divergence"
+    },
+    "zh": {
+      "contribution": "冻结目标把原猜想写成封闭的 Lean 命题，明确了有限区间的计数、各相位的部分和，以及同一阈值以上每个整数的互异项表示。",
+      "credit": "保罗·埃尔德什在一九六一年提出猜想。卡塞尔斯先前在更强的假设下证明了充分判据。科林·斯奈德报告了由 Starfleet 发布的 Lean 证明。史蒂夫·范给出了结论更强的书面证明。",
+      "motivation": "这项猜想问的是，倍增区间中的元素逐渐增多，再加上各个非整数相位的模一距离之和发散，是否足以保证所有充分大的整数都有互异项表示。",
+      "statement": "设 $A$ 是正整数集合，记 $A(x)=|A\\cap[1,x]|$，用 $\\|t\\|$ 表示实数 $t$ 到最近整数的距离。假设\n$$\n\\lim_{x\\to\\infty} \\bigl(A(2x)-A(x)\\bigr)=+\\infty\n\\qquad\\text{且}\\qquad\n\\sum_{a\\in A}\\|a\\theta\\|=+\\infty\n\\quad\\text{对每个 }\\theta\\in(0,1)\\text{ 成立。}\n$$\n埃尔德什猜想，每个充分大的正整数都能写成 $A$ 中互不相同的元素之和。",
+      "title": "埃尔德什关于倍增区间增长与模一发散推出子集和完备性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201440-3255-DyadicGrowthAndPhaseDivergenceImplySubsetSumCompleteness",
+  "review_scope": {
+    "boundary_cases": "The dyadic interval excludes its lower end and includes its upper end. The finite count and phase sum start at one. The phase endpoints are excluded. Raising the completeness threshold to at least one removes the zero target and the empty witness.",
+    "correspondence": {
+      "conclusion": "A single threshold exists for each admissible set. Every integer from that threshold on is the sum of a finite subset of that set.",
+      "correspondence": "The positive part of a natural-number set gives exactly the same counts and phase sums. Removing zero preserves every positive finite subset sum. The finite prefix of nonpositive terms in the original integer-sequence wording can be dropped before applying the positive-set form.",
+      "definitions": "The finite count starts at one. Each phase summand is the smaller of the distances to the floor and to its successor. A finite set represents a sum with distinct summands.",
+      "hypotheses": "The dyadic increment eventually exceeds every fixed bound. At every real phase strictly between zero and one, the nonnegative partial sums eventually exceed every fixed real bound.",
+      "reviewer": "site-review-INqjtztZ5LhqGj8xzlkAwgbtw-Bu3YrE9RqiaJqrGCc",
+      "scope": "The selected conjecture is exactly equation I.17.1 and its conclusion in both frozen languages. Cassels's subsequent criterion I.17.2 uses a sufficiently large multiple of log log x and squared distances. The nearby discussions of products of powers, progression coverage under a consecutive-ratio assumption, and integer parts of powers concern separate statements.",
+      "source_statement": "Paul Erdős's 1961 Some unsolved problems, Section I, item 17, states the conjecture across printed pages 230 and 231. Equation I.17.1 gives the two premises and the next sentence gives the distinct-sum conclusion. https://old.renyi.hu/~p_erdos/1961-22.pdf#page=11"
+    },
+    "dependencies": "The target uses Mathlib finite intervals, natural subtraction, real fractional parts, finite sums, and atTop. The independently pinned Formal Conjectures statement uses finite set cardinality, nonsummability, and eventuality. Snyder's archived proof and Fan's paper supply external full-scope solutions.",
+    "domains": "The formal cutoffs and candidate sums are natural numbers. Positive integer cutoffs are cofinal, and the real-cutoff dyadic count differs from its value at the floor by at most one. The real phase interval represents all nonzero classes modulo one.",
+    "nonvacuity": "All positive integers satisfy both premises. Their dyadic count equals the natural cutoff. At a fixed interior phase the torus triangle inequality bounds the distance sum of each disjoint consecutive pair below by the phase's strictly positive distance to the integers.",
+    "preparer": "site-publication-64d2786bd22674c3443ec0313f4bc636dce023a3",
+    "reviewer": "site-review-INqjtztZ5LhqGj8xzlkAwgbtw-Bu3YrE9RqiaJqrGCc",
+    "source_sha256": "2c089bd253d4d4646902bf34c38b034a547c5a490eb3a121f46527ef830721ae",
+    "target_digest": "155b8ab5b44a78bbca3cecc4328d9e562d1c9c31bfd0e974fe73ad58e0297785"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Some unsolved problems, Section I, item 17, pp. 230–231, equation I.17.1.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the conjecture. J. W. S. Cassels proved an earlier criterion with stronger hypotheses. Colin Snyder reported a complete Lean solution. Steve Fan proved a stronger completeness criterion in Corollary 1.3 of his preprint.",
+    "revision": "64d2786bd22674c3443ec0313f4bc636dce023a3",
+    "sha256": "2c089bd253d4d4646902bf34c38b034a547c5a490eb3a121f46527ef830721ae"
+  },
+  "source_digest": "2c089bd253d4d4646902bf34c38b034a547c5a490eb3a121f46527ef830721ae",
+  "sources": {
+    "README.md": {
+      "sha256": "2c089bd253d4d4646902bf34c38b034a547c5a490eb3a121f46527ef830721ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped BigOperators\n\nnoncomputable def erdos254Count (A : Set ℕ) (x : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 x).filter (fun n => n ∈ A)).card\n\nnoncomputable def erdos254PhaseSum (A : Set ℕ) (θ : ℝ) (N : ℕ) : ℝ := by\n  classical\n  exact ∑ n ∈ (Finset.Icc 1 N).filter (fun n => n ∈ A),\n    min (Int.fract (θ * (n : ℝ))) (1 - Int.fract (θ * (n : ℝ)))\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : Set ℕ,\n    Tendsto (fun x : ℕ => erdos254Count A (2 * x) - erdos254Count A x) atTop atTop →\n    (∀ θ : ℝ, θ ∈ Set.Ioo 0 1 → Tendsto (erdos254PhaseSum A θ) atTop atTop) →\n    ∃ N₀ : ℕ, ∀ m : ℕ, N₀ ≤ m →\n      ∃ s : Finset ℕ, (↑s : Set ℕ) ⊆ A ∧ ∑ n ∈ s, n = m\n",
+    "state": "preparing",
+    "target_digest": "155b8ab5b44a78bbca3cecc4328d9e562d1c9c31bfd0e974fe73ad58e0297785"
+  },
+  "target_id": "proposition"
+}
