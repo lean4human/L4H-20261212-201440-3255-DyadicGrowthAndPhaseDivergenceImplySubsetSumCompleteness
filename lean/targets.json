@@ -24,6 +24,30 @@
           "value": "形式化把保证加法完备性的区间增长条件与丢番图条件写成可核验的命题，并明确有限和中每一项至多使用一次。"
         }
       },
+      "review": {
+        "boundary_cases": "The dyadic interval excludes its lower end and includes its upper end. The finite count and phase sum start at one. The phase endpoints are excluded. Raising the completeness threshold to at least one removes the zero target and the empty witness.",
+        "correspondence": {
+          "conclusion": "A single threshold exists for each admissible set. Every integer from that threshold on is the sum of a finite subset of that set.",
+          "correspondence": "The positive part of a natural-number set gives exactly the same counts and phase sums. Removing zero preserves every positive finite subset sum. The finite prefix of nonpositive terms in the original integer-sequence wording can be dropped before applying the positive-set form.",
+          "definitions": "The finite count starts at one. Each phase summand is the smaller of the distances to the floor and to its successor. A finite set represents a sum with distinct summands.",
+          "hypotheses": "The dyadic increment eventually exceeds every fixed bound. At every real phase strictly between zero and one, the nonnegative partial sums eventually exceed every fixed real bound.",
+          "reviewer": "site-review-INqjtztZ5LhqGj8xzlkAwgbtw-Bu3YrE9RqiaJqrGCc",
+          "scope": "The selected conjecture is exactly equation I.17.1 and its conclusion in both frozen languages. Cassels's subsequent criterion I.17.2 uses a sufficiently large multiple of log log x and squared distances. The nearby discussions of products of powers, progression coverage under a consecutive-ratio assumption, and integer parts of powers concern separate statements.",
+          "source_statement": "Paul Erdős's 1961 Some unsolved problems, Section I, item 17, states the conjecture across printed pages 230 and 231. Equation I.17.1 gives the two premises and the next sentence gives the distinct-sum conclusion. https://old.renyi.hu/~p_erdos/1961-22.pdf#page=11"
+        },
+        "dependencies": "The target uses Mathlib finite intervals, natural subtraction, real fractional parts, finite sums, and atTop. The independently pinned Formal Conjectures statement uses finite set cardinality, nonsummability, and eventuality. Snyder's archived proof and Fan's paper supply external full-scope solutions.",
+        "domains": "The formal cutoffs and candidate sums are natural numbers. Positive integer cutoffs are cofinal, and the real-cutoff dyadic count differs from its value at the floor by at most one. The real phase interval represents all nonzero classes modulo one.",
+        "evidence": {
+          "audit_sha256": "7c1f607a961d33cb8fc2649adac69bdae4ff5fbc7d9dde1a2d77008789e6d5be",
+          "owner_pull_request": 1,
+          "proposal_sha256": "941dfdd6dc91e6424ead339bff8383a9b092d090c30fa25e1acc227a8df0d4c9"
+        },
+        "nonvacuity": "All positive integers satisfy both premises. Their dyadic count equals the natural cutoff. At a fixed interior phase the torus triangle inequality bounds the distance sum of each disjoint consecutive pair below by the phase's strictly positive distance to the integers.",
+        "preparer": "site-publication-64d2786bd22674c3443ec0313f4bc636dce023a3",
+        "reviewer": "site-review-INqjtztZ5LhqGj8xzlkAwgbtw-Bu3YrE9RqiaJqrGCc",
+        "source_sha256": "2c089bd253d4d4646902bf34c38b034a547c5a490eb3a121f46527ef830721ae",
+        "target_digest": "155b8ab5b44a78bbca3cecc4328d9e562d1c9c31bfd0e974fe73ad58e0297785"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "64d2786bd22674c3443ec0313f4bc636dce023a3",
         "sha256": "2c089bd253d4d4646902bf34c38b034a547c5a490eb3a121f46527ef830721ae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "155b8ab5b44a78bbca3cecc4328d9e562d1c9c31bfd0e974fe73ad58e0297785"
     }
   }
